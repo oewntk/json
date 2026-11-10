@@ -5,6 +5,7 @@ import org.oewntk.model.Discriminant
 import org.oewntk.model.Key2
 import org.oewntk.model.Lemma
 import org.oewntk.model.PronunciationValue
+import org.oewntk.model.RelationTarget
 import org.oewntk.model.SenseKey
 import org.oewntk.model.SynsetId
 
@@ -40,6 +41,10 @@ sealed class Value {
     @kotlinx.serialization.Serializable
     @kotlinx.serialization.SerialName("pronunciation_value")
     data class PronunciationValue(@kotlinx.serialization.SerialName("#val") val v: String) : Value()
+
+    @kotlinx.serialization.Serializable
+    @kotlinx.serialization.SerialName("relationtarget_value")
+    data class RelationTargetValue(@kotlinx.serialization.SerialName("#val") val v: String) : Value()
 
     @kotlinx.serialization.Serializable
     @kotlinx.serialization.SerialName("bool")
@@ -90,6 +95,7 @@ fun Any?.toValue(): Value = when (this) {
     is SynsetId -> Value.StringValue(this.id)
     is SenseKey -> Value.StringValue(this.id)
     is PronunciationValue -> Value.StringValue(this.ipa)
+    is RelationTarget -> Value.StringValue(this.id)
     is Boolean -> Value.BoolValue(this)
     is Int -> Value.IntValue(this)
     is Long -> Value.LongValue(this)
@@ -112,6 +118,7 @@ fun Value?.fromValue(): Any = when (this) {
     is Value.SynsetIdValue -> v
     is Value.SenseKeyValue -> v
     is Value.PronunciationValue -> v
+    is Value.RelationTargetValue -> v
     is Value.BoolValue -> v
     is Value.IntValue -> v
     is Value.LongValue -> v
